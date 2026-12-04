@@ -1187,6 +1187,7 @@
       <label>الكود اللي وصلك على الإيميل</label>
       <input type="text" id="adminOtpInput" class="ltrNum" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="6" placeholder="مثال: 123456">
       <button class="primary" onclick="handleAdminVerifyOtp_()">تأكيد وكمّل</button>
+      <button class="ghost" style="margin-top:8px;" onclick="handleAdminResendOtp_()">إعادة إرسال الكود</button>
       <button class="ghost" style="margin-top:8px;" onclick="skipAdminTenant_()">تخطي الفرع ده</button>
     </div>
   </div>
@@ -3399,6 +3400,13 @@
         state.adminResults_.push({ tenant: getTenant_(state.tenant), ok: true });
         processAdminQueueNext_();
       })
+      .catch(onError);
+  }
+  function handleAdminResendOtp_(){
+    if(!state.adminPendingOtpEmail_){ showMsg('حصل خطأ، ابدأ الدخول تاني', 'error'); return; }
+    showLoading(true);
+    callApi('resendLoginOtp', [state.adminPendingOtpEmail_])
+      .then(function(){ showLoading(false); showMsg('اتبعت كود جديد على إيميلك', 'success'); })
       .catch(onError);
   }
   function skipAdminTenant_(){
