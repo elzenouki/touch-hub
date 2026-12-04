@@ -1143,11 +1143,13 @@
   <!-- ============ شاشة التقرير المجمّع (كل الشركات مع بعض — touch-hub) ============ -->
   <div id="viewMergedReport" hidden>
     <div class="card">
-      <div class="cardTitle">تقرير مجمّع — كل الشركات</div>
+      <div class="cardTitle">لوحة المدير — كل الفروع</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+        <button type="button" class="ghost" onclick="loadMergedReport('reps')">كل المناديب</button>
         <button type="button" class="ghost" onclick="loadMergedReport('targets')">المبيعات والتارجت</button>
         <button type="button" class="ghost" onclick="loadMergedReport('eval')">تقييم المناديب</button>
         <button type="button" class="ghost" onclick="loadMergedReport('attendance')">الحضور والانصراف</button>
+        <button type="button" class="ghost" onclick="handleLogoutAdminAll_()">خروج</button>
       </div>
       <div id="mergedReportErrors" style="margin-bottom:10px;"></div>
       <div id="mergedReportBody"></div>
@@ -1159,6 +1161,33 @@
     <div class="card">
       <div class="cardTitle">اختار الشركة</div>
       <div id="tenantPickerList"></div>
+      <button type="button" class="ghost" style="margin-top:16px;" onclick="setView('viewAdminLogin')">🗂️ دخول كمدير (كل الفروع)</button>
+    </div>
+  </div>
+
+  <!-- ============ دخول المدير على كل الفروع بحساب واحد ============ -->
+  <div id="viewAdminLogin" hidden>
+    <div class="card">
+      <div class="cardTitle">دخول المدير — كل الفروع</div>
+      <div style="font-size:13px; color:var(--muted); margin-bottom:10px;">هيتسجل دخولك بنفس الكود والـPIN في الفروع التلاتة مرة واحدة</div>
+      <label>كود الموظف</label>
+      <input type="text" id="adminLoginCodeInput" class="ltrNum" inputmode="numeric" dir="ltr" maxlength="12" placeholder="مثال: 1263">
+      <label>كود الدخول (PIN)</label>
+      <input type="text" id="adminLoginPinInput" class="ltrNum" inputmode="numeric" dir="ltr" maxlength="6" placeholder="مثال: 1234">
+      <button class="primary" onclick="handleAdminAllLogin_()">دخول</button>
+      <button class="ghost" style="margin-top:8px;" onclick="setView('viewTenantPicker')">رجوع</button>
+    </div>
+  </div>
+
+  <!-- ============ تأكيد OTP أثناء دخول المدير (لكل فرع لوحده أول مرة على الجهاز) ============ -->
+  <div id="viewAdminOtp" hidden>
+    <div class="card">
+      <div class="cardTitle">تأكيد الدخول — <span id="adminOtpTenantName"></span></div>
+      <div style="margin-bottom:10px; color:#666; font-size:14px;">بعتنالك كود تأكيد على إيميلك لتفعيل هذا الفرع</div>
+      <label>الكود اللي وصلك على الإيميل</label>
+      <input type="text" id="adminOtpInput" class="ltrNum" inputmode="numeric" autocomplete="one-time-code" dir="ltr" maxlength="6" placeholder="مثال: 123456">
+      <button class="primary" onclick="handleAdminVerifyOtp_()">تأكيد وكمّل</button>
+      <button class="ghost" style="margin-top:8px;" onclick="skipAdminTenant_()">تخطي الفرع ده</button>
     </div>
   </div>
 
@@ -2288,11 +2317,11 @@
   });
 
   function setView(name){
-    ['viewTenantPicker','viewLogin','viewOtp','viewHome','viewInvoice','viewJard','viewTawrid','viewAdmin','viewPrices','viewMyStats','viewStale','viewBalances','viewStaleBlock','viewStaleReasons','viewInvoiceHistory','viewItemSales','viewEval','viewProfile','viewSuggestion','viewProducts','viewUsage','viewRepsTargets','viewItemTargets','viewItemBalances','viewFieldCheckTest','viewAttendance','viewMergedReport'].forEach(id=>{
+    ['viewTenantPicker','viewAdminLogin','viewAdminOtp','viewLogin','viewOtp','viewHome','viewInvoice','viewJard','viewTawrid','viewAdmin','viewPrices','viewMyStats','viewStale','viewBalances','viewStaleBlock','viewStaleReasons','viewInvoiceHistory','viewItemSales','viewEval','viewProfile','viewSuggestion','viewProducts','viewUsage','viewRepsTargets','viewItemTargets','viewItemBalances','viewFieldCheckTest','viewAttendance','viewMergedReport'].forEach(id=>{
       var el = document.getElementById(id);
       if(el) el.hidden = (id !== name);
     });
-    document.getElementById('backBtn').hidden = (name === 'viewHome' || name === 'viewLogin' || name === 'viewOtp' || name === 'viewTenantPicker');
+    document.getElementById('backBtn').hidden = (name === 'viewHome' || name === 'viewLogin' || name === 'viewOtp' || name === 'viewTenantPicker' || name === 'viewAdminLogin' || name === 'viewAdminOtp' || name === 'viewMergedReport');
     document.body.classList.toggle('c2home', name === 'viewHome');
     document.body.classList.toggle('c2dark', name === 'viewInvoice');
     const navMap = { viewHome: 'home', viewInvoiceHistory: 'history', viewMyStats: 'mystats', viewEval: 'eval' };
@@ -3318,6 +3347,77 @@
     setView('viewTenantPicker');
   }
 
+  // ============ دخول مدير واحد على الفروع التلاتة مرة واحدة (لوحة المدير) ============
+  // بيستخدم نفس الكود والـPIN ويسجّل دخول في كل فرع من الفروع بالترتيب. أول مرة على جهاز جديد
+  // كل فرع ممكن يطلب كود تأكيد (OTP) على الإيميل — بنوقف نطلبه بس وقت اللزوم، وبعدين بيتفتكر.
+  function handleAdminAllLogin_(){
+    clearMsg();
+    const code = document.getElementById('adminLoginCodeInput').value.trim();
+    const pin = document.getElementById('adminLoginPinInput').value.trim();
+    if(!code){ showMsg('اكتب كود الموظف', 'error'); return; }
+    if(!pin){ showMsg('اكتب كود الدخول', 'error'); return; }
+    state.adminCreds_ = { code: code, pin: pin };
+    state.adminQueue_ = TENANTS_.map(function(t){ return t.id; });
+    state.adminResults_ = [];
+    processAdminQueueNext_();
+  }
+  function processAdminQueueNext_(){
+    if(!state.adminQueue_.length){ finishAdminAllLogin_(); return; }
+    const tid = state.adminQueue_.shift();
+    state.tenant = tid;
+    showLoading(true);
+    Promise.all([loadDeviceTokenAsync_(), pkSupported_()])
+      .then(function(v){ return callApi('login', [state.adminCreds_.code, state.adminCreds_.pin, v[0], { passkey: false }]); })
+      .then(function(data){
+        showLoading(false);
+        if(data.auth){
+          saveAuth(data.auth);
+          state.adminResults_.push({ tenant: getTenant_(tid), ok: true });
+          processAdminQueueNext_();
+          return;
+        }
+        state.adminPendingOtpEmail_ = data.email;
+        document.getElementById('adminOtpTenantName').textContent = getTenant_(tid).name;
+        document.getElementById('adminOtpInput').value = '';
+        setView('viewAdminOtp');
+      })
+      .catch(function(err){
+        showLoading(false);
+        state.adminResults_.push({ tenant: getTenant_(tid), ok: false, error: (err && err.message) || String(err) });
+        processAdminQueueNext_();
+      });
+  }
+  function handleAdminVerifyOtp_(){
+    const otp = document.getElementById('adminOtpInput').value.trim();
+    if(!otp){ showMsg('اكتب الكود اللي وصلك على الإيميل', 'error'); return; }
+    showLoading(true);
+    callApi('verifyLoginOtp', [state.adminPendingOtpEmail_, otp])
+      .then(function(data){
+        showLoading(false);
+        saveAuth(data.auth);
+        state.adminResults_.push({ tenant: getTenant_(state.tenant), ok: true });
+        processAdminQueueNext_();
+      })
+      .catch(onError);
+  }
+  function skipAdminTenant_(){
+    state.adminResults_.push({ tenant: getTenant_(state.tenant), ok: false, error: 'اتخطى' });
+    processAdminQueueNext_();
+  }
+  function finishAdminAllLogin_(){
+    const failed = state.adminResults_.filter(function(r){ return !r.ok; });
+    state.adminLoginNotices_ = failed.map(function(f){
+      return 'تعذر الدخول في "' + f.tenant.name + '"' + (f.error ? (': ' + f.error) : '');
+    });
+    state.tenant = null;
+    setView('viewMergedReport');
+    loadMergedReport('reps');
+  }
+  function handleLogoutAdminAll_(){
+    renderTenantPicker_();
+    setView('viewTenantPicker');
+  }
+
   // ============ تقرير مجمّع من كل الشركات مع بعض (admin فقط) ============
   // بيستخدم جلسة الدخول المحفوظة بالفعل لكل شركة على الجهاز ده (من تسجيل دخول سابق عادي فيها عبر
   // "تبديل الشركة") — لو مفيش جلسة محفوظة لشركة معينة، التقرير بيكمل بالباقي ويظهر تنبيه بسيط.
@@ -3345,9 +3445,10 @@
     });
   }
   function mergedReportShowErrors_(list){
-    var errs = list.filter(function(x){ return x.error; });
-    document.getElementById('mergedReportErrors').innerHTML = errs.map(function(x){
-      return '<div class="msg error" style="position:static; margin-bottom:6px;">' + escapeHtml(x.error) + '</div>';
+    var msgs = (state.adminLoginNotices_ || []).slice();
+    list.filter(function(x){ return x.error; }).forEach(function(x){ msgs.push(x.error); });
+    document.getElementById('mergedReportErrors').innerHTML = msgs.map(function(m){
+      return '<div class="msg error" style="position:static; margin-bottom:6px;">' + escapeHtml(m) + '</div>';
     }).join('');
   }
   function mergedTable_(headers, rows){
@@ -3362,7 +3463,24 @@
     showLoading(true);
     document.getElementById('mergedReportErrors').innerHTML = '';
     document.getElementById('mergedReportBody').innerHTML = '';
-    if(kind === 'targets'){
+    if(kind === 'reps'){
+      callApiAllTenants_('listReps', function(auth){ return [auth]; }).then(function(list){
+        showLoading(false);
+        mergedReportShowErrors_(list);
+        var allRows = [];
+        list.forEach(function(x){
+          if(!x.result) return;
+          (x.result || []).forEach(function(r){
+            allRows.push({ company: x.tenant.name, name: r.name, branch: r.branch, role: r.isProtected ? 'صاحب الحساب' : (r.isAdmin ? 'مشرف' : 'مندوب') });
+          });
+        });
+        allRows.sort(function(a, b){ return a.company.localeCompare(b.company, 'ar') || String(a.name).localeCompare(String(b.name), 'ar'); });
+        document.getElementById('mergedReportBody').innerHTML = '<div style="margin-bottom:8px; font-size:13px; color:var(--muted);">' + allRows.length + ' مندوب في كل الفروع</div>' + mergedTable_(
+          ['الشركة', 'المندوب', 'الفرع', 'الدور'],
+          allRows.map(function(r){ return [escapeHtml(r.company), escapeHtml(r.name), escapeHtml(r.branch || '—'), escapeHtml(r.role)]; })
+        );
+      });
+    } else if(kind === 'targets'){
       callApiAllTenants_('repsTargets', function(auth){ return [auth, '']; }).then(function(list){
         showLoading(false);
         mergedReportShowErrors_(list);
