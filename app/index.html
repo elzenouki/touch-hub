@@ -2092,10 +2092,12 @@
   // ============ الواجهة الموحّدة (touch-hub): قائمة الشركات/القواعد اللي نفس الكود ده يقدر يشتغل عليها ============
   // كل شركة ليها قاعدة Supabase مستقلة تمامًا (بياناتها مش متلخبطة مع غيرها) + رابط Google Script خاص بيها.
   // الاسم (name) ده بس للعرض في شاشة اختيار الشركة — غيّره وقت ما تحب من غير ما تلمس باقي الكود.
+  // loginViaGas: true يعني فرع ده لسه بيسجّل الدخول (login/verifyLoginOtp/resendLoginOtp) عن طريق
+  // جوجل أبس سكريبت زي ما هو في كوده الأصلي، مش عن طريق Supabase — ده بيختلف من فرع لفرع.
   const TENANTS_ = [
-    { id: 't1', name: 'فرع 1', sbUrl: 'https://llbvttieimysqxyrdwph.supabase.co/rest/v1/rpc/api', sbKey: 'sb_publishable_upUxZo453bAsS73Rsm0fXA_T9xtIfyy', gas: 'https://script.google.com/macros/s/AKfycbxa1Uz2Nk1nGhmKuW1t4UQvJaQXw_nZ7p1vDlET_lQKcYH4xKatecTGjzeoRPdMufqZ/exec' },
-    { id: 't2', name: 'فرع 2', sbUrl: 'https://kbmbfdpjaqmjkezwossn.supabase.co/rest/v1/rpc/api', sbKey: 'sb_publishable_y9HojJ5lptBXErWtoNY3Ew_TtKNAlbQ', gas: 'https://script.google.com/macros/s/AKfycbxa1Uz2Nk1nGhmKuW1t4UQvJaQXw_nZ7p1vDlET_lQKcYH4xKatecTGjzeoRPdMufqZ/exec' },
-    { id: 't3', name: 'فرع 3', sbUrl: 'https://lvdestaxxoaeaeqstimc.supabase.co/rest/v1/rpc/api', sbKey: 'sb_publishable_tXdyeG-xoFz8VnfPmpk0yQ_keg6uq8Y', gas: 'https://script.google.com/macros/s/AKfycbyrUY1cJqZKtVn_LDv6654qW9NQrXhYTCkUsDgzL3bAqBBRhkLYHC73AC0_KQByt91-/exec' },
+    { id: 't1', name: 'فرع 1', sbUrl: 'https://llbvttieimysqxyrdwph.supabase.co/rest/v1/rpc/api', sbKey: 'sb_publishable_upUxZo453bAsS73Rsm0fXA_T9xtIfyy', gas: 'https://script.google.com/macros/s/AKfycbxa1Uz2Nk1nGhmKuW1t4UQvJaQXw_nZ7p1vDlET_lQKcYH4xKatecTGjzeoRPdMufqZ/exec', loginViaGas: true },
+    { id: 't2', name: 'فرع 2', sbUrl: 'https://kbmbfdpjaqmjkezwossn.supabase.co/rest/v1/rpc/api', sbKey: 'sb_publishable_y9HojJ5lptBXErWtoNY3Ew_TtKNAlbQ', gas: 'https://script.google.com/macros/s/AKfycbxa1Uz2Nk1nGhmKuW1t4UQvJaQXw_nZ7p1vDlET_lQKcYH4xKatecTGjzeoRPdMufqZ/exec', loginViaGas: false },
+    { id: 't3', name: 'فرع 3', sbUrl: 'https://lvdestaxxoaeaeqstimc.supabase.co/rest/v1/rpc/api', sbKey: 'sb_publishable_tXdyeG-xoFz8VnfPmpk0yQ_keg6uq8Y', gas: 'https://script.google.com/macros/s/AKfycbyrUY1cJqZKtVn_LDv6654qW9NQrXhYTCkUsDgzL3bAqBBRhkLYHC73AC0_KQByt91-/exec', loginViaGas: true },
   ];
   const TENANT_STORAGE_KEY_ = 'tz_tenant_id';
   function getTenant_(id){
@@ -2182,7 +2184,9 @@
         throw err;
       });
   }
+  const LOGIN_FAMILY_ACTIONS_ = {login:1, verifyLoginOtp:1, resendLoginOtp:1, passkeyRegisterStart:1, passkeyRegisterFinish:1, passkeyClearMine:1, verifyLoginPasskey:1};
   function callApiRaw_(action, args){
+    if(LOGIN_FAMILY_ACTIONS_[action] && currentTenant_().loginViaGas) return callGasApi_(action, args);
     if(SB_WRITE_ONLY_[action]) return callSbWrite_(action, args, 0);
     if(SB_READ_ACTIONS_[action]){
       return fetch(SB_RPC_URL_(), {
