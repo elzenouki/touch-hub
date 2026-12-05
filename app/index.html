@@ -2163,7 +2163,14 @@
       headers: { 'Content-Type': 'application/json', apikey: tn.sbKey },
       body: JSON.stringify({ p_action: action, p_args: args || [] }),
     })
-      .then(function(res){ if(!res.ok) throw new TypeError('sb ' + res.status); return res.json(); })
+      .then(function(res){
+        if(res.ok) return res.json();
+        // السيرفر رد بس بخطأ (مش النت) — بنقرا السبب الحقيقي عشان مانقولش "النت فاصل" غلط
+        return res.text().then(function(t){
+          var m = ''; try{ m = (JSON.parse(t) || {}).message || ''; }catch(e){ m = t || ''; }
+          var e2 = new TypeError('sb ' + res.status); e2.serverMsg = m; throw e2;
+        });
+      })
       .then(function(data){
         if(!data || data.ok !== true) throw new Error((data && data.error) || 'حصل خطأ غير متوقع، حاول تاني');
         return { result: data.result, ms: data.ms, src: 'sb' };
@@ -2171,6 +2178,11 @@
       .catch(function(err){
         if(err instanceof TypeError && (attempt || 0) < 2){
           return new Promise(function(r){ setTimeout(r, 1200); }).then(function(){ return callSbWrite_(action, args, (attempt || 0) + 1, tn); });
+        }
+        if(err instanceof TypeError && err.serverMsg != null){
+          throw new Error(/statement timeout/i.test(err.serverMsg)
+            ? 'السيرفر اتأخر في الحساب ووقف (Timeout) — حاول تاني بعد دقيقة'
+            : 'السيرفر رجّع خطأ (' + err.message.replace('sb ', '') + (err.serverMsg ? ': ' + String(err.serverMsg).slice(0, 120) : '') + ')');
         }
         if(err instanceof TypeError){
           const netErr = new Error('تعذر الاتصال بالسيرفر — تأكد إنك متصل بالإنترنت وحاول تاني');
