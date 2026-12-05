@@ -1140,35 +1140,19 @@
   </div>
   <div id="globalMsg"></div>
 
-  <!-- ============ شاشة التقرير المجمّع (كل الشركات مع بعض — touch-hub) ============ -->
-  <div id="viewMergedReport" hidden>
-    <div class="card">
-      <div class="cardTitle">لوحة المدير — كل الفروع</div>
-      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-        <button type="button" class="ghost" onclick="loadMergedReport('reps')">كل المناديب</button>
-        <button type="button" class="ghost" onclick="loadMergedReport('targets')">المبيعات والتارجت</button>
-        <button type="button" class="ghost" onclick="loadMergedReport('eval')">تقييم المناديب</button>
-        <button type="button" class="ghost" onclick="loadMergedReport('attendance')">الحضور والانصراف</button>
-        <button type="button" class="ghost" onclick="handleLogoutAdminAll_()">خروج</button>
-      </div>
-      <div id="mergedReportErrors" style="margin-bottom:10px;"></div>
-      <div id="mergedReportBody"></div>
-    </div>
-  </div>
-
   <!-- ============ شاشة اختيار الشركة (الواجهة الموحّدة touch-hub) ============ -->
   <div id="viewTenantPicker" hidden>
     <div class="card">
       <div class="cardTitle">اختار الشركة</div>
       <div id="tenantPickerList"></div>
-      <button type="button" class="ghost" style="margin-top:16px;" onclick="setView('viewAdminLogin')">🗂️ دخول كمدير (كل الفروع)</button>
+      <button type="button" class="ghost" style="margin-top:16px;" onclick="setView('viewAdminLogin')">🗂️ دخول المدير (كل المناديب مع بعض)</button>
     </div>
   </div>
 
-  <!-- ============ دخول المدير على كل الفروع بحساب واحد ============ -->
+  <!-- ============ دخول المدير على كل الشركات بحساب واحد ============ -->
   <div id="viewAdminLogin" hidden>
     <div class="card">
-      <div class="cardTitle">دخول المدير — كل الفروع</div>
+      <div class="cardTitle">دخول المدير — كل المناديب</div>
       <div style="font-size:13px; color:var(--muted); margin-bottom:10px;">هيتسجل دخولك بنفس الكود والـPIN في الفروع التلاتة مرة واحدة</div>
       <label>كود الموظف</label>
       <input type="text" id="adminLoginCodeInput" dir="ltr" maxlength="40" placeholder="مثال: 1263 أو اسمك">
@@ -1309,7 +1293,6 @@
         <button type="button" class="c2Item" id="profileLink" onclick="openScreen('profile')"><span class="ic" style="background:#eceef3"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3d465e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></span><span class="title">إعداداتي</span><span class="chev"></span></button>
         <button type="button" class="c2Item" id="adminLink" onclick="openScreen('admin')" hidden><span class="ic" style="background:#f6eedb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#9a6f1f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c1.2-3.5 3.6-5 6.5-5s5.3 1.5 6.5 5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.2 3.8 5"></path></svg></span><span class="title">إدارة المناديب والمشرفين</span><span class="chev"></span></button>
         <button type="button" class="c2Item" id="usageLink" onclick="openScreen('usage')" hidden><span class="ic" style="background:#e7eefa"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2b5fa8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"></rect><rect x="3" y="13" width="18" height="7" rx="2"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg></span><span class="title">استخدام السيرفر</span><span class="chev"></span></button>
-        <button type="button" class="c2Item" id="mergedReportLink" onclick="openScreen('mergedreport')" hidden><span class="ic" style="background:#e6f3eb"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#2b7a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="M7 15l4-6 4 3 5-8"></path></svg></span><span class="title">تقرير مجمّع (كل الشركات)</span><span class="chev"></span></button>
         <button type="button" class="c2Item" id="switchTenantLink" onclick="switchTenant_()"><span class="ic" style="background:#eceef3"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3d465e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2v6h-6"></path><path d="M3 12a9 9 0 0 1 15-6.7L21 8"></path><path d="M3 22v-6h6"></path><path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path></svg></span><span class="title">تبديل الشركة</span></button>
         <button type="button" class="c2Item logout" onclick="handleLogout()"><span class="ic" style="background:#fbe9e5"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#b3412e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h4v16h-4"></path><path d="M10 17l-5-5 5-5M5 12h11"></path></svg></span><span class="title">تسجيل خروج</span></button>
       </div>
@@ -2095,9 +2078,9 @@
   // loginViaGas: true يعني فرع ده لسه بيسجّل الدخول (login/verifyLoginOtp/resendLoginOtp) عن طريق
   // جوجل أبس سكريبت زي ما هو في كوده الأصلي، مش عن طريق Supabase — ده بيختلف من فرع لفرع.
   const TENANTS_ = [
-    { id: 't1', name: 'فرع 1', sbUrl: 'https://llbvttieimysqxyrdwph.supabase.co/rest/v1/rpc/api', sbKey: 'sb_publishable_upUxZo453bAsS73Rsm0fXA_T9xtIfyy', gas: 'https://script.google.com/macros/s/AKfycbxa1Uz2Nk1nGhmKuW1t4UQvJaQXw_nZ7p1vDlET_lQKcYH4xKatecTGjzeoRPdMufqZ/exec', loginViaGas: true },
-    { id: 't2', name: 'فرع 2', sbUrl: 'https://kbmbfdpjaqmjkezwossn.supabase.co/rest/v1/rpc/api', sbKey: 'sb_publishable_y9HojJ5lptBXErWtoNY3Ew_TtKNAlbQ', gas: 'https://script.google.com/macros/s/AKfycbxa1Uz2Nk1nGhmKuW1t4UQvJaQXw_nZ7p1vDlET_lQKcYH4xKatecTGjzeoRPdMufqZ/exec', loginViaGas: false },
-    { id: 't3', name: 'فرع 3', sbUrl: 'https://lvdestaxxoaeaeqstimc.supabase.co/rest/v1/rpc/api', sbKey: 'sb_publishable_tXdyeG-xoFz8VnfPmpk0yQ_keg6uq8Y', gas: 'https://script.google.com/macros/s/AKfycbyrUY1cJqZKtVn_LDv6654qW9NQrXhYTCkUsDgzL3bAqBBRhkLYHC73AC0_KQByt91-/exec', loginViaGas: true },
+    { id: 't1', name: 'تاتش اب', sbUrl: 'https://llbvttieimysqxyrdwph.supabase.co/rest/v1/rpc/api', sbKey: 'sb_publishable_upUxZo453bAsS73Rsm0fXA_T9xtIfyy', gas: 'https://script.google.com/macros/s/AKfycbxa1Uz2Nk1nGhmKuW1t4UQvJaQXw_nZ7p1vDlET_lQKcYH4xKatecTGjzeoRPdMufqZ/exec', loginViaGas: true, ownerEmails: ['m.s.e.m.eyg@gmail.com'] },
+    { id: 't2', name: 'الزنوكي سيلز', sbUrl: 'https://kbmbfdpjaqmjkezwossn.supabase.co/rest/v1/rpc/api', sbKey: 'sb_publishable_y9HojJ5lptBXErWtoNY3Ew_TtKNAlbQ', gas: 'https://script.google.com/macros/s/AKfycbxa1Uz2Nk1nGhmKuW1t4UQvJaQXw_nZ7p1vDlET_lQKcYH4xKatecTGjzeoRPdMufqZ/exec', loginViaGas: false, ownerEmails: ['elzenoukisales@gmail.com'] },
+    { id: 't3', name: 'تاتش اب 2', sbUrl: 'https://lvdestaxxoaeaeqstimc.supabase.co/rest/v1/rpc/api', sbKey: 'sb_publishable_tXdyeG-xoFz8VnfPmpk0yQ_keg6uq8Y', gas: 'https://script.google.com/macros/s/AKfycbyrUY1cJqZKtVn_LDv6654qW9NQrXhYTCkUsDgzL3bAqBBRhkLYHC73AC0_KQByt91-/exec', loginViaGas: true, ownerEmails: ['m.s.e.m.eyg@gmail.com'] },
   ];
   const TENANT_STORAGE_KEY_ = 'tz_tenant_id';
   function getTenant_(id){
@@ -2117,7 +2100,6 @@
   // الويب بتاع Apps Script كـ API عادي (JSON)، بدل ما يكون Apps Script هو اللي بيعرض الصفحة.
   // ملحوظة: لو عملت Deploy جديد (deployment جديد خالص، مش تعديل نفس القديم) هيتغيّر اللينك،
   // وهتحتاج تحدّث القيمة دي بس. (دلوقتي بقى كل شركة ليها رابط خاص في TENANTS_ فوق)
-  function WEBAPP_URL_(){ return currentTenant_().gas; }
 
   // رقم إصدار التطبيق — غيّره كل ما تعمل تحديث حقيقي، بيظهر في شاشة "إعداداتي" تحت زرار الحفظ
   // عشان لو مندوب فيه مشكلة تقدر تسأله "شايف إصدار كام؟" وتعرف على طول لو لسه شايل نسخة قديمة
@@ -2135,9 +2117,14 @@
     }catch(e){}
   }
   function callApi(action, args){
+    if(state.allMode_ && ALL_MODE_SPECS_[action]) return callApiAllMode_(action, args);
+    return callApiOne_(action, args, currentTenant_());
+  }
+  // tn = الشركة اللي الطلب رايح لها — بتتحدد مرة واحدة في الأول وبتفضل ثابتة حتى في إعادة المحاولة
+  function callApiOne_(action, args, tn){
     const t0 = performance.now();
     let serverMs = null;
-    return callApiRaw_(action, args)
+    return callApiRaw_(action, args, tn)
       .then(function(r){ logSpeed_(r.src === 'sb' ? action + ' ⚡' : action, performance.now() - t0, r.ms, true); return r.result; })
       .catch(function(err){ logSpeed_(action, performance.now() - t0, serverMs, false); throw err; });
   }
@@ -2161,10 +2148,11 @@
     listRepNames:1, savePrices:1, saveStaleReason:1, saveMyProfile:1, addSuggestion:1, deleteProductDescription:1, setAdProduct:1, clearAd:1,
     addRep:1, setRepName:1, setRepPin:1, setRepBranch:1, setRepFullName:1, setRepJobCode:1, setRepAdmin:1, setRepSupervisors:1, deleteRep:1, addAsnaf:1, setItemSeason:1,
     setBranchLocation:1, checkIn:1, checkOut:1, setAttendanceStartDate:1, setRepLeave:1, removeRepLeave:1, saveTarget:1};
-  function callSbWrite_(action, args, attempt){
-    return fetch(SB_RPC_URL_(), {
+  function callSbWrite_(action, args, attempt, tn){
+    tn = tn || currentTenant_();
+    return fetch(tn.sbUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', apikey: SB_PUBLIC_KEY_() },
+      headers: { 'Content-Type': 'application/json', apikey: tn.sbKey },
       body: JSON.stringify({ p_action: action, p_args: args || [] }),
     })
       .then(function(res){ if(!res.ok) throw new TypeError('sb ' + res.status); return res.json(); })
@@ -2174,7 +2162,7 @@
       })
       .catch(function(err){
         if(err instanceof TypeError && (attempt || 0) < 2){
-          return new Promise(function(r){ setTimeout(r, 1200); }).then(function(){ return callSbWrite_(action, args, (attempt || 0) + 1); });
+          return new Promise(function(r){ setTimeout(r, 1200); }).then(function(){ return callSbWrite_(action, args, (attempt || 0) + 1, tn); });
         }
         if(err instanceof TypeError){
           const netErr = new Error('تعذر الاتصال بالسيرفر — تأكد إنك متصل بالإنترنت وحاول تاني');
@@ -2185,13 +2173,14 @@
       });
   }
   const LOGIN_FAMILY_ACTIONS_ = {login:1, verifyLoginOtp:1, resendLoginOtp:1, passkeyRegisterStart:1, passkeyRegisterFinish:1, passkeyClearMine:1, verifyLoginPasskey:1};
-  function callApiRaw_(action, args){
-    if(LOGIN_FAMILY_ACTIONS_[action] && currentTenant_().loginViaGas) return callGasApi_(action, args);
-    if(SB_WRITE_ONLY_[action]) return callSbWrite_(action, args, 0);
+  function callApiRaw_(action, args, tn){
+    tn = tn || currentTenant_();
+    if(LOGIN_FAMILY_ACTIONS_[action] && tn.loginViaGas) return callGasApi_(action, args, tn);
+    if(SB_WRITE_ONLY_[action]) return callSbWrite_(action, args, 0, tn);
     if(SB_READ_ACTIONS_[action]){
-      return fetch(SB_RPC_URL_(), {
+      return fetch(tn.sbUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', apikey: SB_PUBLIC_KEY_() },
+        headers: { 'Content-Type': 'application/json', apikey: tn.sbKey },
         body: JSON.stringify({ p_action: action, p_args: args || [] }),
       })
         .then(function(res){ if(!res.ok) throw new Error('sb ' + res.status); return res.json(); })
@@ -2202,15 +2191,16 @@
         .catch(function(e){
           // Supabase هو الأصل — مفيش رجوع لجوجل (بياناته قديمة). لو النت فصل بنحاول تاني مرة واحدة.
           if(e instanceof TypeError || /^sb 5/.test(String(e && e.message))){
-            return new Promise(function(r){ setTimeout(r, 1000); }).then(function(){ return callSbWrite_(action, args, 1); });
+            return new Promise(function(r){ setTimeout(r, 1000); }).then(function(){ return callSbWrite_(action, args, 1, tn); });
           }
           throw new Error(String((e && e.message) || '').replace(/^sb: /, '') || 'حصل خطأ غير متوقع، حاول تاني');
         });
     }
-    return callGasApi_(action, args);
+    return callGasApi_(action, args, tn);
   }
-  function callGasApi_(action, args){
-    return fetch(WEBAPP_URL_(), {
+  function callGasApi_(action, args, tn){
+    tn = tn || currentTenant_();
+    return fetch(tn.gas, {
       method: 'POST',
       // text/plain مهم عشان المتصفح ميبعتش طلب OPTIONS (preflight) قبل الطلب الحقيقي —
       // Apps Script مش بيعرف يرد على OPTIONS، فلو بعتنا application/json هنا هيفشل الطلب.
@@ -2233,6 +2223,211 @@
         }
         throw err;
       });
+  }
+
+  // ============ وضع "كل الشركات" (للمدير) ============
+  // المدير بيدخل مرة واحدة على القواعد التلاتة، وبعدها شاشات التقارير العادية بتجيب من التلاتة مع
+  // بعض وبتعرضهم كأنهم شركة واحدة. القراءة بس هي اللي بتتجمع — أي حفظ لمندوب بيروح لقاعدته هو بس،
+  // والتطبيقات الأصلية مش بتتأثر بأي حاجة.
+  // repArg/branchArg: مكان اسم المندوب/الفرع في الطلب — فاضي أو "__ALL__" = نجمع من الكل،
+  // غير كده = نبعت للقاعدة اللي المندوب/الفرع ده تبعها بس. من غير merge = توجيه بس من غير تجميع.
+  const ALL_MODE_KEY_ = 'tz_all_mode';
+  const ALL_MODE_SPECS_ = {
+    repsTargets:              { merge: mergeRepsTargets_ },
+    bootstrapRepEvaluation:   { merge: mergeEval_ },
+    attendanceReport:         { repArg: 1, merge: mergeAttendance_ },
+    bootstrapItemSalesReport: { repArg: 1, merge: mergeItemSales_ },
+    bootstrapMyStats:         { repArg: 1, merge: mergeBase_ },
+    bootstrapBalances:        { repArg: 1, merge: mergeBase_ },
+    bootstrapStale:           { branchArg: 1, merge: mergeStale_ },
+    listReps:                 { merge: mergeRepsList_ },
+    saveTarget:               { repArg: 1 },
+  };
+  function loadAllModeFlag_(){ try{ return localStorage.getItem(ALL_MODE_KEY_) === '1'; }catch(e){ return false; } }
+  function setAllMode_(on){
+    state.allMode_ = !!on;
+    state.allRepTenant_ = {};
+    state.allBranchTenant_ = {};
+    state.allPickers_ = {};
+    state.repFullNameMap_ = null;
+    try{ if(on) localStorage.setItem(ALL_MODE_KEY_, '1'); else localStorage.removeItem(ALL_MODE_KEY_); }catch(e){}
+  }
+  function getCachedAuth_(tenantId){
+    try{
+      var raw = localStorage.getItem(AUTH_STORAGE_KEY_BASE_ + ':' + tenantId);
+      return raw ? JSON.parse(raw) : null;
+    }catch(e){ return null; }
+  }
+  function allModeTenants_(){ return TENANTS_.filter(function(t){ return !!getCachedAuth_(t.id); }); }
+  function withTenantAuth_(args, tid){ var a = args.slice(); a[0] = getCachedAuth_(tid); return a; }
+  // "طلب غير معروف" = الميزة دي مش موجودة أصلاً في القاعدة دي (زي الحضور) — بنتجاهلها بهدوء
+  function isMissingFeatureErr_(e){ return /طلب غير معروف/.test(String((e && e.message) || e)); }
+
+  function callApiAllMode_(action, args){
+    var spec = ALL_MODE_SPECS_[action];
+    args = (args || []).slice();
+    var byRep = spec.repArg != null;
+    var key = byRep ? String(args[spec.repArg] || '') : (spec.branchArg != null ? String(args[spec.branchArg] || '') : '');
+    var tenants = allModeTenants_();
+    if((key && key !== '__ALL__') || !spec.merge || !tenants.length){
+      var tid = key ? (byRep ? state.allRepTenant_ : state.allBranchTenant_)[key] : null;
+      var tn = tid ? getTenant_(tid) : currentTenant_();
+      return callApiOne_(action, withTenantAuth_(args, tn.id), tn).then(function(r){
+        indexRoutes_(r, tn.id);
+        return fillPickers_(action, r);
+      });
+    }
+    return Promise.all(tenants.map(function(t){
+      return callApiOne_(action, withTenantAuth_(args, t.id), t)
+        .then(function(r){ return { t: t, r: r }; }, function(e){ return { t: t, e: e }; });
+    })).then(function(list){
+      var ok = list.filter(function(x){ return !x.e; });
+      var failed = list.filter(function(x){ return x.e && !isMissingFeatureErr_(x.e); });
+      if(!ok.length) throw (failed[0] || list[0]).e;
+      ok.forEach(function(x){ indexRoutes_(x.r, x.t.id); });
+      var merged = spec.merge(ok.map(function(x){ return x.r; }), key);
+      rememberPickers_(action, merged);
+      if(failed.length){
+        showMsg('في بيانات مش ظاهرة من: ' + failed.map(function(x){ return x.t.name + ' (' + ((x.e && x.e.message) || x.e) + ')'; }).join('، '), 'error');
+      }
+      return merged;
+    });
+  }
+  // بنفتكر كل مندوب/فرع تبع أنهي قاعدة، عشان لما المدير يختاره الطلب يروح للقاعدة الصح
+  function indexRoutes_(r, tid){
+    if(!r) return;
+    var reps = state.allRepTenant_, brs = state.allBranchTenant_;
+    var addRep = function(n){ if(n && typeof n === 'string' && n !== '__ALL__' && !(n in reps)) reps[n] = tid; };
+    var addBr = function(b){ if(b && typeof b === 'string' && !(b in brs)) brs[b] = tid; };
+    var scan = function(arr){ (arr || []).forEach(function(x){ if(x && typeof x === 'object') addRep(x.name); }); };
+    if(Array.isArray(r)){ scan(r); return; }
+    ['reps', 'rows', 'list', 'summaryRows'].forEach(function(f){ scan(r[f]); });
+    addRep(r.repName);
+    (r.branches || []).forEach(addBr);
+    addBr(r.branch);
+  }
+  // لما الطلب يروح لقاعدة واحدة (مندوب معيّن)، قايمة الاختيار تفضل فيها مناديب كل القواعد
+  function rememberPickers_(action, d){
+    if(!d || Array.isArray(d)) return;
+    state.allPickers_[action] = { reps: d.reps, months: d.months, branches: d.branches };
+  }
+  function fillPickers_(action, r){
+    var P = state.allPickers_[action];
+    if(!P || !r || Array.isArray(r)) return r;
+    if(r.reps && P.reps) r.reps = P.reps;
+    if(r.months && P.months) r.months = unionSorted_([r.months, P.months], true);
+    if(r.branches && P.branches) r.branches = P.branches;
+    return r;
+  }
+
+  function unionSorted_(lists, desc){
+    var s = {};
+    lists.forEach(function(l){ (l || []).forEach(function(v){ if(v != null && v !== '') s[v] = 1; }); });
+    var out = Object.keys(s).sort();
+    return desc ? out.reverse() : out;
+  }
+  function concatOf_(rs, f){ var out = []; rs.forEach(function(r){ ((r && r[f]) || []).forEach(function(x){ out.push(x); }); }); return out; }
+  function uniqByName_(arr){
+    var seen = {};
+    return arr.filter(function(x){ var k = x && x.name; if(!k) return true; if(seen[k]) return false; seen[k] = 1; return true; });
+  }
+  function sumOf_(objs, f){ return objs.reduce(function(s, o){ return s + (Number(o && o[f]) || 0); }, 0); }
+  // الأساس: بيانات أول قاعدة زي ما هي، مع قايمة مناديب وشهور من كل القواعد
+  function mergeBase_(rs){
+    var d = Object.assign({}, rs[0]);
+    if(d.months) d.months = unionSorted_(rs.map(function(r){ return r.months; }), true);
+    if(d.reps) d.reps = uniqByName_(concatOf_(rs, 'reps'));
+    return d;
+  }
+  function mergeRepsList_(rs){ return uniqByName_([].concat.apply([], rs.map(function(r){ return r || []; }))); }
+  function mergeStale_(rs){
+    var d = mergeBase_(rs);
+    if(d.branches) d.branches = unionSorted_(rs.map(function(r){ return r.branches; }), false);
+    return d;
+  }
+  function mergeRepsTargets_(rs){
+    var d = mergeBase_(rs);
+    var hasT = function(r){ return r.target != null && Number(r.target) > 0; };
+    d.rows = concatOf_(rs, 'rows').sort(function(a, b){
+      if(hasT(a) !== hasT(b)) return hasT(a) ? -1 : 1;
+      return hasT(a) ? (Number(b.pct) || 0) - (Number(a.pct) || 0) : (Number(b.net) || 0) - (Number(a.net) || 0);
+    });
+    var Ts = rs.map(function(r){ return r.totals || {}; });
+    var T = { net: sumOf_(Ts, 'net'), target: sumOf_(Ts, 'target'), today: sumOf_(Ts, 'today'),
+              withTarget: sumOf_(Ts, 'withTarget'), achieved: sumOf_(Ts, 'achieved') };
+    T.pct = T.target ? Math.round(T.net / T.target * 1000) / 10 : null;
+    var fc = Ts.filter(function(t){ return t.forecast != null && Number(t.target) > 0; });
+    var fcTarget = sumOf_(fc, 'target');
+    T.forecast = fcTarget ? Math.round(fc.reduce(function(s, t){ return s + Number(t.forecast) * Number(t.target); }, 0) / fcTarget) : null;
+    d.totals = T;
+    return d;
+  }
+  function mergeEval_(rs){
+    var d = mergeBase_(rs);
+    var list = concatOf_(rs, 'list').sort(function(a, b){
+      if(!!a.rank !== !!b.rank) return a.rank ? -1 : 1;
+      return (Number(b.score) || 0) - (Number(a.score) || 0);
+    });
+    var n = 0;
+    list.forEach(function(r){ if(r.rank) r.rank = ++n; });
+    d.list = list;
+    d.total = n || list.length;
+    var cnt = 0, sum = 0;
+    rs.forEach(function(r){ var k = (r.list || []).length; if(r.avgNet != null && k){ cnt += k; sum += Number(r.avgNet) * k; } });
+    if(cnt) d.avgNet = sum / cnt;
+    return d;
+  }
+  function mergeAttendance_(rs){
+    var d = mergeBase_(rs);
+    d.summaryRows = concatOf_(rs, 'summaryRows').sort(function(a, b){
+      return (Number(b.absentDays) || 0) - (Number(a.absentDays) || 0) || String(a.name).localeCompare(String(b.name), 'ar');
+    });
+    return d;
+  }
+  function dmyKey_(s){
+    var p = String(s || '').split('/');
+    return p.length === 3 ? p[2] + p[1].padStart(2, '0') + p[0].padStart(2, '0') : '';
+  }
+  function mergeItemsByCode_(items){
+    var map = {}, order = [];
+    items.forEach(function(it){
+      var k = it.code || it.name;
+      var m = map[k];
+      if(!m){ m = map[k] = Object.assign({}, it, { netQty: 0, value: 0, salesCount: 0, returnedQty: 0 }); order.push(k); }
+      m.netQty += Number(it.netQty) || 0;
+      m.value += Number(it.value) || 0;
+      m.salesCount += Number(it.salesCount) || 0;
+      m.returnedQty += Number(it.returnedQty) || 0;
+      if(dmyKey_(it.lastSaleDate) > dmyKey_(m.lastSaleDate)) m.lastSaleDate = it.lastSaleDate;
+    });
+    return order.map(function(k){ return map[k]; });
+  }
+  // "" = أول مندوب في أول قاعدة (القايمة بس اللي بتتجمع) — "__ALL__" = إجمالي كل المناديب من كل القواعد
+  function mergeItemSales_(rs, key){
+    var d = mergeBase_(rs);
+    if(key !== '__ALL__') return d;
+    var byQty = function(a, b){ return (Number(b.netQty) || 0) - (Number(a.netQty) || 0); };
+    var byValue = function(a, b){ return (Number(b.value) || 0) - (Number(a.value) || 0); };
+    d.accounts = unionSorted_(rs.map(function(r){ return r.accounts; }), false);
+    d.items = mergeItemsByCode_(concatOf_(rs, 'items')).sort(byQty);
+    var Ts = rs.map(function(r){ return r.totals || {}; });
+    d.totals = { netQty: sumOf_(Ts, 'netQty'), value: sumOf_(Ts, 'value') };
+    var accs = {}, order = [];
+    concatOf_(rs, 'topByAccount').forEach(function(a){
+      var A = accs[a.account];
+      if(!A){ A = accs[a.account] = { account: a.account, netQty: 0, value: 0, items: [], itemsByValue: [] }; order.push(a.account); }
+      A.netQty += Number(a.netQty) || 0;
+      A.value += Number(a.value) || 0;
+      A.items = A.items.concat(a.items || []);
+      A.itemsByValue = A.itemsByValue.concat(a.itemsByValue || []);
+    });
+    d.topByAccount = order.map(function(k){
+      var A = accs[k];
+      A.items = mergeItemsByCode_(A.items).sort(byQty).slice(0, 3);
+      A.itemsByValue = mergeItemsByCode_(A.itemsByValue).sort(byValue).slice(0, 3);
+      return A;
+    });
+    return d;
   }
 
   // ============ تحميل مكتبات خارجية (ExcelJS / html2canvas) عند الحاجة الفعلية بس ============
@@ -2323,11 +2518,11 @@
   });
 
   function setView(name){
-    ['viewTenantPicker','viewAdminLogin','viewAdminOtp','viewLogin','viewOtp','viewHome','viewInvoice','viewJard','viewTawrid','viewAdmin','viewPrices','viewMyStats','viewStale','viewBalances','viewStaleBlock','viewStaleReasons','viewInvoiceHistory','viewItemSales','viewEval','viewProfile','viewSuggestion','viewProducts','viewUsage','viewRepsTargets','viewItemTargets','viewItemBalances','viewFieldCheckTest','viewAttendance','viewMergedReport'].forEach(id=>{
+    ['viewTenantPicker','viewAdminLogin','viewAdminOtp','viewLogin','viewOtp','viewHome','viewInvoice','viewJard','viewTawrid','viewAdmin','viewPrices','viewMyStats','viewStale','viewBalances','viewStaleBlock','viewStaleReasons','viewInvoiceHistory','viewItemSales','viewEval','viewProfile','viewSuggestion','viewProducts','viewUsage','viewRepsTargets','viewItemTargets','viewItemBalances','viewFieldCheckTest','viewAttendance'].forEach(id=>{
       var el = document.getElementById(id);
       if(el) el.hidden = (id !== name);
     });
-    document.getElementById('backBtn').hidden = (name === 'viewHome' || name === 'viewLogin' || name === 'viewOtp' || name === 'viewTenantPicker' || name === 'viewAdminLogin' || name === 'viewAdminOtp' || name === 'viewMergedReport');
+    document.getElementById('backBtn').hidden = (name === 'viewHome' || name === 'viewLogin' || name === 'viewOtp' || name === 'viewTenantPicker' || name === 'viewAdminLogin' || name === 'viewAdminOtp');
     document.body.classList.toggle('c2home', name === 'viewHome');
     document.body.classList.toggle('c2dark', name === 'viewInvoice');
     const navMap = { viewHome: 'home', viewInvoiceHistory: 'history', viewMyStats: 'mystats', viewEval: 'eval' };
@@ -2767,8 +2962,10 @@
   }
 
   // شاشة "إدارة المناديب والمشرفين" بقت مقصورة على صاحب الحساب المحمي بس، مش كل المشرفين
-  // (لازم تتطابق مع PROTECTED_OWNER_EMAIL_ في Code.gs بالظبط)
-  const OWNER_EMAIL_ = 'elzenoukisales@gmail.com';
+  // (لازم تتطابق مع إيميل صاحب الحساب في سيرفر كل شركة — ownerEmails في TENANTS_)
+  function isOwnerEmail_(email){
+    return currentTenant_().ownerEmails.indexOf(String(email || '').trim().toLowerCase()) !== -1;
+  }
 
   // مندوب بي تك: أي فرع من فروعه اسمه فيه "بي تك" — دول بس اللي بيشتغلوا بفاتورة OMS
   function isBeTechRep_(user){
@@ -2782,10 +2979,10 @@
     state.user = user;
     state.isAdmin = !!isAdmin;
     state.targetProgress_ = targetProgress || null;
-    state.isOwner = !!(user && String(user.email || '').trim().toLowerCase() === OWNER_EMAIL_);
+    state.isOwner = !!(user && isOwnerEmail_(user.email));
     document.getElementById('homeUserName').textContent = user.name;
-    document.getElementById('adminLink').hidden = !state.isOwner;
-    document.getElementById('mergedReportLink').hidden = !state.isAdmin;
+    // إدارة المناديب (إضافة/تعديل) بتكتب في شركة واحدة بعينها — فمتاحة بس لما تكون داخل على شركة واحدة
+    document.getElementById('adminLink').hidden = !state.isOwner || !!state.allMode_;
     renderHomeBadgeIcon(user.photoUrl);
     renderTargetProgress_(targetProgress);
     restoreChosenBranch_();
@@ -2793,7 +2990,7 @@
 
     // المشرف مش مندوب بيسجّل مبيعات — شغله إنه يتابع ويشرف بس، فبنخفي عنه شاشات الإدخال دي
     // (بيع/مرتجع/توريد/جرد/أسعاري). إدارة المناديب والمشرفين بقت مقصورة على صاحب الحساب
-    // (OWNER_EMAIL_) لوحده، مش كل المشرفين.
+    // (ownerEmails) لوحده، مش كل المشرفين.
     document.getElementById('salesHomeBtn').hidden = state.isAdmin;
     document.getElementById('returnsHomeBtn').hidden = state.isAdmin;
     document.getElementById('tawridHomeBtn').hidden = state.isAdmin;
@@ -2874,6 +3071,12 @@
 
   function handleLogout(){
     if(!confirm('متأكد إنك عاوز تسجل خروج؟')) return;
+    if(state.allMode_){
+      TENANTS_.forEach(function(t){ try{ localStorage.removeItem(AUTH_STORAGE_KEY_BASE_ + ':' + t.id); }catch(e){} });
+      localCacheClearAll_();
+      switchTenant_();
+      return;
+    }
     localCacheClearAll_();
     clearAuth();
     state.auth = null;
@@ -3340,12 +3543,14 @@
     }).join('');
   }
   function selectTenant_(id){
+    setAllMode_(false);
     state.tenant = id;
     saveTenantId_(id);
     proceedInit_();
   }
   function switchTenant_(){
     document.getElementById('acctSheetOv').hidden = true;
+    setAllMode_(false);
     state.auth = null;
     state.user = null;
     state.tenant = null;
@@ -3419,141 +3624,20 @@
   }
   function finishAdminAllLogin_(){
     const failed = state.adminResults_.filter(function(r){ return !r.ok; });
-    state.adminLoginNotices_ = failed.map(function(f){
-      return 'تعذر الدخول في "' + f.tenant.name + '"' + (f.error ? (': ' + f.error) : '');
-    });
-    state.tenant = null;
-    setView('viewMergedReport');
-    loadMergedReport('reps');
-  }
-  function handleLogoutAdminAll_(){
-    renderTenantPicker_();
-    setView('viewTenantPicker');
-  }
-
-  // ============ تقرير مجمّع من كل الشركات مع بعض (admin فقط) ============
-  // بيستخدم جلسة الدخول المحفوظة بالفعل لكل شركة على الجهاز ده (من تسجيل دخول سابق عادي فيها عبر
-  // "تبديل الشركة") — لو مفيش جلسة محفوظة لشركة معينة، التقرير بيكمل بالباقي ويظهر تنبيه بسيط.
-  function getCachedAuth_(tenantId){
-    try{
-      var raw = localStorage.getItem(AUTH_STORAGE_KEY_BASE_ + ':' + tenantId);
-      return raw ? JSON.parse(raw) : null;
-    }catch(e){ return null; }
-  }
-  function callApiAllTenants_(action, buildArgs){
-    var originalTenant = state.tenant;
-    var results = TENANTS_.map(function(t){
-      var auth = getCachedAuth_(t.id);
-      if(!auth){
-        return Promise.resolve({ tenant: t, error: 'لسه مسجلتش دخول في "' + t.name + '" على الجهاز ده — سجّل دخول فيها مرة واحدة من "تبديل الشركة"' });
-      }
-      state.tenant = t.id;
-      return callApi(action, buildArgs(auth))
-        .then(function(result){ return { tenant: t, result: result }; })
-        .catch(function(err){ return { tenant: t, error: (err && err.message) || String(err) }; });
-    });
-    return Promise.all(results).then(function(list){
-      state.tenant = originalTenant;
-      return list;
-    });
-  }
-  function mergedReportShowErrors_(list, featureLabel){
-    var msgs = (state.adminLoginNotices_ || []).slice();
-    list.filter(function(x){ return x.error; }).forEach(function(x){
-      if(/طلب غير معروف/.test(x.error)){
-        msgs.push('الفرع "' + x.tenant.name + '" مفيهوش ' + (featureLabel || 'الميزة دي') + ' أصلاً');
-      } else if(/لسه مسجلتش دخول/.test(x.error)){
-        msgs.push(x.error);
-      } else {
-        msgs.push('الفرع "' + x.tenant.name + '": ' + x.error);
-      }
-    });
-    document.getElementById('mergedReportErrors').innerHTML = msgs.map(function(m){
-      return '<div class="msg error" style="position:static; margin-bottom:6px;">' + escapeHtml(m) + '</div>';
-    }).join('');
-  }
-  function mergedTable_(headers, rows){
-    if(!rows.length) return '<div class="empty">مفيش بيانات</div>';
-    var head = '<tr>' + headers.map(function(h){ return '<th style="text-align:right; padding:6px 8px; border-bottom:1px solid #eee; font-size:12px; color:var(--muted);">' + h + '</th>'; }).join('') + '</tr>';
-    var body = rows.map(function(r){
-      return '<tr>' + r.map(function(c){ return '<td style="padding:6px 8px; border-bottom:1px solid #f3f3f3; font-size:13px;">' + c + '</td>'; }).join('') + '</tr>';
-    }).join('');
-    return '<div style="overflow-x:auto;"><table style="width:100%; border-collapse:collapse;"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>';
-  }
-  function loadMergedReport(kind){
-    showLoading(true);
-    document.getElementById('mergedReportErrors').innerHTML = '';
-    document.getElementById('mergedReportBody').innerHTML = '';
-    if(kind === 'reps'){
-      callApiAllTenants_('listReps', function(auth){ return [auth]; }).then(function(list){
-        showLoading(false);
-        mergedReportShowErrors_(list, 'قايمة مناديب');
-        var allRows = [];
-        list.forEach(function(x){
-          if(!x.result) return;
-          (x.result || []).forEach(function(r){
-            allRows.push({ company: x.tenant.name, name: r.name, branch: r.branch, role: r.isProtected ? 'صاحب الحساب' : (r.isAdmin ? 'مشرف' : 'مندوب') });
-          });
-        });
-        allRows.sort(function(a, b){ return a.company.localeCompare(b.company, 'ar') || String(a.name).localeCompare(String(b.name), 'ar'); });
-        document.getElementById('mergedReportBody').innerHTML = '<div style="margin-bottom:8px; font-size:13px; color:var(--muted);">' + allRows.length + ' مندوب في كل الفروع</div>' + mergedTable_(
-          ['الشركة', 'المندوب', 'الفرع', 'الدور'],
-          allRows.map(function(r){ return [escapeHtml(r.company), escapeHtml(r.name), escapeHtml(r.branch || '—'), escapeHtml(r.role)]; })
-        );
-      });
-    } else if(kind === 'targets'){
-      callApiAllTenants_('repsTargets', function(auth){ return [auth, '']; }).then(function(list){
-        showLoading(false);
-        mergedReportShowErrors_(list, 'تقرير المبيعات والتارجت');
-        var allRows = [];
-        var sumNet = 0, sumTarget = 0;
-        list.forEach(function(x){
-          if(!x.result) return;
-          var T = x.result.totals || {};
-          sumNet += Number(T.net) || 0;
-          sumTarget += Number(T.target) || 0;
-          (x.result.rows || []).forEach(function(r){ allRows.push({ company: x.tenant.name, name: r.name, net: r.net, target: r.target, pct: r.pct }); });
-        });
-        allRows.sort(function(a, b){ return (b.pct || 0) - (a.pct || 0); });
-        var summary = '<div class="row" style="margin-bottom:10px;"><div class="big"><span>صافي مبيعات الشركات كلها</span><b>' + fmt(sumNet) + '</b></div>' +
-          '<div class="side"><span>إجمالي التارجت</span><b>' + (sumTarget ? fmt(sumTarget) : '—') + '</b></div></div>' +
-          (sumTarget ? '<div class="foot"><span>اتحقق ' + Math.round(sumNet / sumTarget * 100) + '% من إجمالي التارجت</span></div>' : '');
-        document.getElementById('mergedReportBody').innerHTML = summary + mergedTable_(
-          ['الشركة', 'المندوب', 'صافي المبيعات', 'التارجت', 'النسبة'],
-          allRows.map(function(r){ return [escapeHtml(r.company), escapeHtml(r.name), fmt(r.net), r.target ? fmt(r.target) : '—', r.pct != null ? r.pct + '%' : '—']; })
-        );
-      });
-    } else if(kind === 'eval'){
-      callApiAllTenants_('bootstrapRepEvaluation', function(auth){ return [auth, 'v2:']; }).then(function(list){
-        showLoading(false);
-        mergedReportShowErrors_(list, 'تقييم المناديب');
-        var allRows = [];
-        list.forEach(function(x){
-          if(!x.result) return;
-          (x.result.list || []).forEach(function(r){ allRows.push({ company: x.tenant.name, name: r.name, score: r.score, grade: r.grade, net: r.net }); });
-        });
-        allRows.sort(function(a, b){ return (b.score || 0) - (a.score || 0); });
-        document.getElementById('mergedReportBody').innerHTML = mergedTable_(
-          ['الشركة', 'المندوب', 'التقييم', 'الدرجة', 'صافي المبيعات'],
-          allRows.map(function(r){ return [escapeHtml(r.company), escapeHtml(r.name), r.score, escapeHtml(r.grade || ''), fmt(r.net)]; })
-        );
-      });
-    } else if(kind === 'attendance'){
-      callApiAllTenants_('attendanceReport', function(auth){ return [auth, '__ALL__', '']; }).then(function(list){
-        showLoading(false);
-        mergedReportShowErrors_(list, 'نظام الحضور والانصراف');
-        var allRows = [];
-        list.forEach(function(x){
-          if(!x.result) return;
-          (x.result.summaryRows || []).forEach(function(r){ allRows.push({ company: x.tenant.name, name: r.name, present: r.presentDays, expected: r.expectedDays, absent: r.absentDays }); });
-        });
-        allRows.sort(function(a, b){ return (b.absent || 0) - (a.absent || 0); });
-        document.getElementById('mergedReportBody').innerHTML = mergedTable_(
-          ['الشركة', 'المندوب', 'أيام الحضور', 'المتوقع', 'الغياب'],
-          allRows.map(function(r){ return [escapeHtml(r.company), escapeHtml(r.name), fmt(r.present), fmt(r.expected), fmt(r.absent)]; })
-        );
-      });
+    const notice = failed.length ? ('مقدرتش أدخل على: ' + failed.map(function(f){ return f.tenant.name + (f.error ? ' (' + f.error + ')' : ''); }).join('، ')) : '';
+    const ok = allModeTenants_();
+    if(!ok.length){
+      showLoading(false);
+      renderTenantPicker_();
+      setView('viewTenantPicker');
+      showMsg(notice || 'مقدرتش أدخل على أي قاعدة', 'error');
+      return;
     }
+    state.tenant = ok[0].id;
+    saveTenantId_(ok[0].id);
+    setAllMode_(true);
+    proceedInit_();
+    if(notice) showMsg(notice, 'error');
   }
 
   function init(){
@@ -3574,6 +3658,7 @@
 
   function proceedInit_(){
     showLoading(true);
+    if(!state.allMode_ && loadAllModeFlag_()) setAllMode_(true);
     const saved = loadAuth();
     if(!saved){
       showLoading(false);
@@ -3639,7 +3724,6 @@
     if(name === 'itembalances'){ loadItemBalances_(); return; }
     if(name === 'fieldchecktest'){ setView('viewFieldCheckTest'); return; }
     if(name === 'attendance'){ loadAttendance_(state.isAdmin ? '__ALL__' : '', state.attMonth_ || ''); return; }
-    if(name === 'mergedreport'){ setView('viewMergedReport'); loadMergedReport('targets'); return; }
     if(name === 'balances'){ loadBalances(); return; }
     if(name === 'history'){ loadInvoiceHistory(); return; }
     if(name === 'profile'){ loadProfile(); return; }
