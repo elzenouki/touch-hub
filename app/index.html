@@ -2125,8 +2125,16 @@
     const t0 = performance.now();
     let serverMs = null;
     return callApiRaw_(action, args, tn)
-      .then(function(r){ logSpeed_(r.src === 'sb' ? action + ' ⚡' : action, performance.now() - t0, r.ms, true); return r.result; })
+      .then(function(r){ logSpeed_(r.src === 'sb' ? action + ' ⚡' : action, performance.now() - t0, r.ms, true); return normRepsShape_(r.result, tn); })
       .catch(function(err){ logSpeed_(action, performance.now() - t0, serverMs, false); throw err; });
+  }
+  // تاتش اب وتاتش اب 2 بيرجّعوا قايمة المناديب أسماء بس ['أحمد', ...] — الشاشات هنا مستنية
+  // {name, branch}، فبنحوّل الأسماء لنفس الشكل عشان القايمة ماتطلعش فاضية.
+  function normRepsShape_(d, tn){
+    if(d && !Array.isArray(d) && Array.isArray(d.reps)){
+      d.reps = d.reps.map(function(x){ return typeof x === 'string' ? { name: x, branch: (tn && tn.name) || '' } : x; });
+    }
+    return d;
   }
   // ============ النسخة التجريبية: شاشات القراءة من Supabase (أسرع) — التسجيل لسه على جوجل ============
   // أي مشكلة في Supabase (نت/خطأ) → نفس الطلب بيتبعت لجوجل تلقائيًا، فالمندوب مش هيحس بحاجة.
