@@ -3462,8 +3462,10 @@
     list.filter(function(x){ return x.error; }).forEach(function(x){
       if(/طلب غير معروف/.test(x.error)){
         msgs.push('الفرع "' + x.tenant.name + '" مفيهوش ' + (featureLabel || 'الميزة دي') + ' أصلاً');
-      } else {
+      } else if(/لسه مسجلتش دخول/.test(x.error)){
         msgs.push(x.error);
+      } else {
+        msgs.push('الفرع "' + x.tenant.name + '": ' + x.error);
       }
     });
     document.getElementById('mergedReportErrors').innerHTML = msgs.map(function(m){
