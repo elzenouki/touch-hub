@@ -3457,9 +3457,15 @@
       return list;
     });
   }
-  function mergedReportShowErrors_(list){
+  function mergedReportShowErrors_(list, featureLabel){
     var msgs = (state.adminLoginNotices_ || []).slice();
-    list.filter(function(x){ return x.error; }).forEach(function(x){ msgs.push(x.error); });
+    list.filter(function(x){ return x.error; }).forEach(function(x){
+      if(/طلب غير معروف/.test(x.error)){
+        msgs.push('الفرع "' + x.tenant.name + '" مفيهوش ' + (featureLabel || 'الميزة دي') + ' أصلاً');
+      } else {
+        msgs.push(x.error);
+      }
+    });
     document.getElementById('mergedReportErrors').innerHTML = msgs.map(function(m){
       return '<div class="msg error" style="position:static; margin-bottom:6px;">' + escapeHtml(m) + '</div>';
     }).join('');
@@ -3479,7 +3485,7 @@
     if(kind === 'reps'){
       callApiAllTenants_('listReps', function(auth){ return [auth]; }).then(function(list){
         showLoading(false);
-        mergedReportShowErrors_(list);
+        mergedReportShowErrors_(list, 'قايمة مناديب');
         var allRows = [];
         list.forEach(function(x){
           if(!x.result) return;
@@ -3496,7 +3502,7 @@
     } else if(kind === 'targets'){
       callApiAllTenants_('repsTargets', function(auth){ return [auth, '']; }).then(function(list){
         showLoading(false);
-        mergedReportShowErrors_(list);
+        mergedReportShowErrors_(list, 'تقرير المبيعات والتارجت');
         var allRows = [];
         var sumNet = 0, sumTarget = 0;
         list.forEach(function(x){
@@ -3518,7 +3524,7 @@
     } else if(kind === 'eval'){
       callApiAllTenants_('bootstrapRepEvaluation', function(auth){ return [auth, 'v2:']; }).then(function(list){
         showLoading(false);
-        mergedReportShowErrors_(list);
+        mergedReportShowErrors_(list, 'تقييم المناديب');
         var allRows = [];
         list.forEach(function(x){
           if(!x.result) return;
@@ -3533,7 +3539,7 @@
     } else if(kind === 'attendance'){
       callApiAllTenants_('attendanceReport', function(auth){ return [auth, '__ALL__', '']; }).then(function(list){
         showLoading(false);
-        mergedReportShowErrors_(list);
+        mergedReportShowErrors_(list, 'نظام الحضور والانصراف');
         var allRows = [];
         list.forEach(function(x){
           if(!x.result) return;
